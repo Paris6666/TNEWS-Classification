@@ -1,0 +1,16 @@
+{
+  "model": "BERT checkpoint prediction",
+  "source_checkpoint": "runs\\bert\\checkpoint",
+  "batch_size": 32,
+  "device": "cuda",
+  "precision": "bf16 autocast",
+  "longest_title_tokens": 50,
+  "truncation": false,
+  "prediction_split": "validation",
+  "prediction_examples": 2000,
+  "prediction_inference_seconds": 16.03565840004012,
+  "data_sha256": {
+    "validation.jsonl": "5039c1cb988516b5b463feca9b0613ea0cc3fc8fd635376b371b727cd1c1f48a",
+    "labels.json": "5191a7810cafe9be243622d6f40f413def2d662c83ecf8e0eb672566c71b43e6"
+  }
+}

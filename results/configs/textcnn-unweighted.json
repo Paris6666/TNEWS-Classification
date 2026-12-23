@@ -1,0 +1,155 @@
+{
+  "model": "TextCNN",
+  "model_config": {
+    "embedding_dim": 64,
+    "channels": 32,
+    "kernel_sizes": [
+      3,
+      4,
+      5
+    ],
+    "dropout": 0.3
+  },
+  "vocab_size": 4808,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "seed": 42,
+  "batch_size": 64,
+  "max_epochs": 10,
+  "early_stopping_patience": 3,
+  "best_epoch": 10,
+  "best_validation_macro_f1": 0.44430305485871174,
+  "training_seconds": 46.24636730004568,
+  "train_examples": 46336,
+  "train_class_counts": {
+    "100": 1061,
+    "101": 3081,
+    "102": 4599,
+    "103": 3539,
+    "104": 4654,
+    "106": 1777,
+    "107": 3760,
+    "108": 3044,
+    "109": 5053,
+    "110": 2991,
+    "112": 2954,
+    "113": 3971,
+    "114": 226,
+    "115": 2617,
+    "116": 3009
+  },
+  "class_weight": "none",
+  "class_weights": {
+    "100": 1.0,
+    "101": 1.0,
+    "102": 1.0,
+    "103": 1.0,
+    "104": 1.0,
+    "106": 1.0,
+    "107": 1.0,
+    "108": 1.0,
+    "109": 1.0,
+    "110": 1.0,
+    "112": 1.0,
+    "113": 1.0,
+    "114": 1.0,
+    "115": 1.0,
+    "116": 1.0
+  },
+  "prediction_split": "validation",
+  "prediction_examples": 2000,
+  "prediction_seconds": 0.04245569999329746,
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "python": "3.13.5",
+  "torch": "2.12.1+cu130",
+  "cuda": "13.0",
+  "scikit_learn": "1.6.1",
+  "data_sha256": {
+    "train.jsonl": "84d928ec299307698c55b18386f750c4784d25e8baeaf8050f1f4b8cbc570855",
+    "validation.jsonl": "5039c1cb988516b5b463feca9b0613ea0cc3fc8fd635376b371b727cd1c1f48a",
+    "labels.json": "5191a7810cafe9be243622d6f40f413def2d662c83ecf8e0eb672566c71b43e6"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.3543035180529177,
+      "validation_accuracy": 0.374,
+      "validation_macro_f1": 0.32028477695534174,
+      "validation_inference_seconds": 0.0700207999907434,
+      "seconds": 18.96641480003018
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.9683576552248792,
+      "validation_accuracy": 0.4295,
+      "validation_macro_f1": 0.3768463129693893,
+      "validation_inference_seconds": 0.040199900045990944,
+      "seconds": 3.100830400013365
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.7969441282156422,
+      "validation_accuracy": 0.4435,
+      "validation_macro_f1": 0.39803421010719087,
+      "validation_inference_seconds": 0.044890600023791194,
+      "seconds": 3.0520097999833524
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.6874177205628453,
+      "validation_accuracy": 0.4685,
+      "validation_macro_f1": 0.4264073113777885,
+      "validation_inference_seconds": 0.040546200005337596,
+      "seconds": 3.2154543000506237
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.6102815912573376,
+      "validation_accuracy": 0.466,
+      "validation_macro_f1": 0.4220155111872046,
+      "validation_inference_seconds": 0.052646599942818284,
+      "seconds": 3.1666594999842346
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.5451705679709082,
+      "validation_accuracy": 0.475,
+      "validation_macro_f1": 0.43199378849838393,
+      "validation_inference_seconds": 0.04031520010903478,
+      "seconds": 2.91534149996005
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.4895007728871719,
+      "validation_accuracy": 0.471,
+      "validation_macro_f1": 0.43592469289223795,
+      "validation_inference_seconds": 0.039681200054474175,
+      "seconds": 2.850678800023161
+    },
+    {
+      "epoch": 8,
+      "train_loss": 1.4453927561723066,
+      "validation_accuracy": 0.472,
+      "validation_macro_f1": 0.4281040012155316,
+      "validation_inference_seconds": 0.047868599998764694,
+      "seconds": 3.0951154999202117
+    },
+    {
+      "epoch": 9,
+      "train_loss": 1.402096743083132,
+      "validation_accuracy": 0.469,
+      "validation_macro_f1": 0.427850696411966,
+      "validation_inference_seconds": 0.04043880000244826,
+      "seconds": 2.928583500091918
+    },
+    {
+      "epoch": 10,
+      "train_loss": 1.3610054142567334,
+      "validation_accuracy": 0.476,
+      "validation_macro_f1": 0.44430305485871174,
+      "validation_inference_seconds": 0.044244499993510544,
+      "seconds": 2.9416871999856085
+    }
+  ]
+}

@@ -1,0 +1,397 @@
+{
+  "split": "validation",
+  "models": [
+    {
+      "method": "textcnn-unweighted",
+      "test_examples": 2000,
+      "accuracy": 0.476,
+      "macro_f1": 0.44430305485871174,
+      "invalid_predictions": 0,
+      "per_class": [
+        {
+          "id": "100",
+          "name": "故事",
+          "precision": 0.46153846153846156,
+          "recall": 0.391304347826087,
+          "f1": 0.4235294117647059,
+          "support": 46,
+          "predicted_count": 39
+        },
+        {
+          "id": "101",
+          "name": "文化",
+          "precision": 0.36,
+          "recall": 0.40601503759398494,
+          "f1": 0.38162544169611307,
+          "support": 133,
+          "predicted_count": 150
+        },
+        {
+          "id": "102",
+          "name": "娱乐",
+          "precision": 0.47555555555555556,
+          "recall": 0.5404040404040404,
+          "f1": 0.5059101654846335,
+          "support": 198,
+          "predicted_count": 225
+        },
+        {
+          "id": "103",
+          "name": "体育",
+          "precision": 0.6133333333333333,
+          "recall": 0.6013071895424836,
+          "f1": 0.6072607260726073,
+          "support": 153,
+          "predicted_count": 150
+        },
+        {
+          "id": "104",
+          "name": "财经",
+          "precision": 0.3826086956521739,
+          "recall": 0.43781094527363185,
+          "f1": 0.40835266821345706,
+          "support": 201,
+          "predicted_count": 230
+        },
+        {
+          "id": "106",
+          "name": "房产",
+          "precision": 0.5373134328358209,
+          "recall": 0.4675324675324675,
+          "f1": 0.5,
+          "support": 77,
+          "predicted_count": 67
+        },
+        {
+          "id": "107",
+          "name": "汽车",
+          "precision": 0.6298701298701299,
+          "recall": 0.5987654320987654,
+          "f1": 0.6139240506329114,
+          "support": 162,
+          "predicted_count": 154
+        },
+        {
+          "id": "108",
+          "name": "教育",
+          "precision": 0.5279503105590062,
+          "recall": 0.648854961832061,
+          "f1": 0.5821917808219178,
+          "support": 131,
+          "predicted_count": 161
+        },
+        {
+          "id": "109",
+          "name": "科技",
+          "precision": 0.45410628019323673,
+          "recall": 0.43119266055045874,
+          "f1": 0.4423529411764706,
+          "support": 218,
+          "predicted_count": 207
+        },
+        {
+          "id": "110",
+          "name": "军事",
+          "precision": 0.43448275862068964,
+          "recall": 0.4883720930232558,
+          "f1": 0.45985401459854014,
+          "support": 129,
+          "predicted_count": 145
+        },
+        {
+          "id": "112",
+          "name": "旅游",
+          "precision": 0.3983739837398374,
+          "recall": 0.3828125,
+          "f1": 0.3904382470119522,
+          "support": 128,
+          "predicted_count": 123
+        },
+        {
+          "id": "113",
+          "name": "国际",
+          "precision": 0.39263803680981596,
+          "recall": 0.3742690058479532,
+          "f1": 0.38323353293413176,
+          "support": 171,
+          "predicted_count": 163
+        },
+        {
+          "id": "114",
+          "name": "股票",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10,
+          "predicted_count": 0
+        },
+        {
+          "id": "115",
+          "name": "三农",
+          "precision": 0.45348837209302323,
+          "recall": 0.34513274336283184,
+          "f1": 0.39195979899497485,
+          "support": 113,
+          "predicted_count": 86
+        },
+        {
+          "id": "116",
+          "name": "游戏",
+          "precision": 0.66,
+          "recall": 0.5076923076923077,
+          "f1": 0.5739130434782609,
+          "support": 130,
+          "predicted_count": 100
+        }
+      ],
+      "top_confusions": [
+        {
+          "true": "科技",
+          "predicted": "财经",
+          "count": 51
+        },
+        {
+          "true": "财经",
+          "predicted": "科技",
+          "count": 37
+        },
+        {
+          "true": "国际",
+          "predicted": "军事",
+          "count": 34
+        },
+        {
+          "true": "军事",
+          "predicted": "国际",
+          "count": 26
+        },
+        {
+          "true": "文化",
+          "predicted": "娱乐",
+          "count": 25
+        },
+        {
+          "true": "体育",
+          "predicted": "娱乐",
+          "count": 25
+        },
+        {
+          "true": "旅游",
+          "predicted": "文化",
+          "count": 22
+        },
+        {
+          "true": "娱乐",
+          "predicted": "文化",
+          "count": 21
+        },
+        {
+          "true": "三农",
+          "predicted": "财经",
+          "count": 19
+        },
+        {
+          "true": "科技",
+          "predicted": "汽车",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "method": "textcnn-balanced",
+      "test_examples": 2000,
+      "accuracy": 0.472,
+      "macro_f1": 0.45681772739714976,
+      "invalid_predictions": 0,
+      "per_class": [
+        {
+          "id": "100",
+          "name": "故事",
+          "precision": 0.2891566265060241,
+          "recall": 0.5217391304347826,
+          "f1": 0.37209302325581395,
+          "support": 46,
+          "predicted_count": 83
+        },
+        {
+          "id": "101",
+          "name": "文化",
+          "precision": 0.3803680981595092,
+          "recall": 0.46616541353383456,
+          "f1": 0.4189189189189189,
+          "support": 133,
+          "predicted_count": 163
+        },
+        {
+          "id": "102",
+          "name": "娱乐",
+          "precision": 0.5409836065573771,
+          "recall": 0.5,
+          "f1": 0.5196850393700787,
+          "support": 198,
+          "predicted_count": 183
+        },
+        {
+          "id": "103",
+          "name": "体育",
+          "precision": 0.6830985915492958,
+          "recall": 0.6339869281045751,
+          "f1": 0.6576271186440678,
+          "support": 153,
+          "predicted_count": 142
+        },
+        {
+          "id": "104",
+          "name": "财经",
+          "precision": 0.40331491712707185,
+          "recall": 0.36318407960199006,
+          "f1": 0.38219895287958117,
+          "support": 201,
+          "predicted_count": 181
+        },
+        {
+          "id": "106",
+          "name": "房产",
+          "precision": 0.42592592592592593,
+          "recall": 0.5974025974025974,
+          "f1": 0.4972972972972973,
+          "support": 77,
+          "predicted_count": 108
+        },
+        {
+          "id": "107",
+          "name": "汽车",
+          "precision": 0.6089743589743589,
+          "recall": 0.5864197530864198,
+          "f1": 0.5974842767295597,
+          "support": 162,
+          "predicted_count": 156
+        },
+        {
+          "id": "108",
+          "name": "教育",
+          "precision": 0.4906832298136646,
+          "recall": 0.6030534351145038,
+          "f1": 0.541095890410959,
+          "support": 131,
+          "predicted_count": 161
+        },
+        {
+          "id": "109",
+          "name": "科技",
+          "precision": 0.5071428571428571,
+          "recall": 0.3256880733944954,
+          "f1": 0.39664804469273746,
+          "support": 218,
+          "predicted_count": 140
+        },
+        {
+          "id": "110",
+          "name": "军事",
+          "precision": 0.4032258064516129,
+          "recall": 0.5813953488372093,
+          "f1": 0.47619047619047616,
+          "support": 129,
+          "predicted_count": 186
+        },
+        {
+          "id": "112",
+          "name": "旅游",
+          "precision": 0.37209302325581395,
+          "recall": 0.375,
+          "f1": 0.3735408560311284,
+          "support": 128,
+          "predicted_count": 129
+        },
+        {
+          "id": "113",
+          "name": "国际",
+          "precision": 0.44166666666666665,
+          "recall": 0.30994152046783624,
+          "f1": 0.3642611683848797,
+          "support": 171,
+          "predicted_count": 120
+        },
+        {
+          "id": "114",
+          "name": "股票",
+          "precision": 0.19047619047619047,
+          "recall": 0.4,
+          "f1": 0.25806451612903225,
+          "support": 10,
+          "predicted_count": 21
+        },
+        {
+          "id": "115",
+          "name": "三农",
+          "precision": 0.4666666666666667,
+          "recall": 0.4336283185840708,
+          "f1": 0.44954128440366975,
+          "support": 113,
+          "predicted_count": 105
+        },
+        {
+          "id": "116",
+          "name": "游戏",
+          "precision": 0.5655737704918032,
+          "recall": 0.5307692307692308,
+          "f1": 0.5476190476190477,
+          "support": 130,
+          "predicted_count": 122
+        }
+      ],
+      "top_confusions": [
+        {
+          "true": "科技",
+          "predicted": "财经",
+          "count": 47
+        },
+        {
+          "true": "国际",
+          "predicted": "军事",
+          "count": 44
+        },
+        {
+          "true": "财经",
+          "predicted": "科技",
+          "count": 21
+        },
+        {
+          "true": "娱乐",
+          "predicted": "文化",
+          "count": 19
+        },
+        {
+          "true": "军事",
+          "predicted": "国际",
+          "count": 18
+        },
+        {
+          "true": "文化",
+          "predicted": "娱乐",
+          "count": 17
+        },
+        {
+          "true": "体育",
+          "predicted": "娱乐",
+          "count": 17
+        },
+        {
+          "true": "旅游",
+          "predicted": "文化",
+          "count": 17
+        },
+        {
+          "true": "科技",
+          "predicted": "教育",
+          "count": 16
+        },
+        {
+          "true": "娱乐",
+          "predicted": "故事",
+          "count": 15
+        }
+      ]
+    }
+  ]
+}

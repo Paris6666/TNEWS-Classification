@@ -1,0 +1,76 @@
+{
+  "model": "BERT fine-tuning",
+  "pretrained_model": "models\\bert-base-chinese",
+  "pretrained_source": {
+    "repo": "google-bert/bert-base-chinese",
+    "revision": "8f23c25b06e129b6c986331a13d8d025a92cf0ea",
+    "weights_sha256": "3404a1ffd8da507042e8161013ba2a4fc49858b4e3f8fbf5ce5724f94883aec3"
+  },
+  "checkpoint": "checkpoint",
+  "model_type": "bert",
+  "parameter_count": 102279183,
+  "optimizer": "AdamW",
+  "fused_optimizer": true,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.1,
+  "warmup_steps": 108,
+  "max_grad_norm": 1.0,
+  "scheduler": "linear",
+  "seed": 42,
+  "batch_size": 32,
+  "epochs": 3,
+  "train_file": "data\\processed\\scale\\train-25.jsonl",
+  "train_examples": 11584,
+  "max_positions": 512,
+  "longest_title_tokens": {
+    "train": 147,
+    "validation": 50
+  },
+  "truncation": false,
+  "best_epoch": 2,
+  "best_validation_macro_f1": 0.514517547198025,
+  "training_seconds": 74.7774484999245,
+  "prediction_split": "validation",
+  "prediction_examples": 2000,
+  "prediction_inference_seconds": 0.8367457001004368,
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "precision": "bf16 autocast",
+  "python": "3.13.5",
+  "torch": "2.12.1+cu130",
+  "cuda": "13.0",
+  "transformers": "5.3.0",
+  "scikit_learn": "1.6.1",
+  "data_sha256": {
+    "train.jsonl": "1317e8f2f779146f550270df6d7e2506b383680713a9ac43c46b9eb035a8004b",
+    "validation.jsonl": "5039c1cb988516b5b463feca9b0613ea0cc3fc8fd635376b371b727cd1c1f48a",
+    "labels.json": "5191a7810cafe9be243622d6f40f413def2d662c83ecf8e0eb672566c71b43e6"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.8593035113087018,
+      "validation_accuracy": 0.5455,
+      "validation_macro_f1": 0.507665007057821,
+      "validation_inference_seconds": 0.7555920999730006,
+      "seconds": 35.01565779990051
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.2378330968361533,
+      "validation_accuracy": 0.551,
+      "validation_macro_f1": 0.514517547198025,
+      "validation_inference_seconds": 0.8117873999290168,
+      "seconds": 19.703507900005206
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.0078556629834254,
+      "validation_accuracy": 0.5475,
+      "validation_macro_f1": 0.5117070565528237,
+      "validation_inference_seconds": 0.8123404000652954,
+      "seconds": 20.058154099970125
+    }
+  ]
+}

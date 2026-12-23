@@ -1,0 +1,41 @@
+{
+  "model": "Char TF-IDF + LinearSVC",
+  "seed": 42,
+  "ngram_range": [
+    1,
+    3
+  ],
+  "min_df": 2,
+  "max_iter": 5000,
+  "best_C": 1.0,
+  "best_validation_macro_f1": 0.4908336748315257,
+  "candidates": [
+    {
+      "C": 0.1,
+      "validation_accuracy": 0.523,
+      "validation_macro_f1": 0.4825006901629521
+    },
+    {
+      "C": 1.0,
+      "validation_accuracy": 0.5165,
+      "validation_macro_f1": 0.4908336748315257
+    },
+    {
+      "C": 10.0,
+      "validation_accuracy": 0.4905,
+      "validation_macro_f1": 0.46414908993687465
+    }
+  ],
+  "training_seconds": 19.569518700009212,
+  "test_inference_seconds": 0.3140251999720931,
+  "test_examples": 9502,
+  "device": "cpu",
+  "python": "3.13.5",
+  "scikit_learn": "1.6.1",
+  "data_sha256": {
+    "train.jsonl": "84d928ec299307698c55b18386f750c4784d25e8baeaf8050f1f4b8cbc570855",
+    "validation.jsonl": "5039c1cb988516b5b463feca9b0613ea0cc3fc8fd635376b371b727cd1c1f48a",
+    "test.jsonl": "399f3cdb8a01ab93b3f5ccf024e2e1aaf11267de0f8a4f2cd4532c3b83c91f8f",
+    "labels.json": "5191a7810cafe9be243622d6f40f413def2d662c83ecf8e0eb672566c71b43e6"
+  }
+}

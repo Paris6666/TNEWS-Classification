@@ -1,0 +1,3 @@
+﻿method,test_examples,accuracy,macro_f1,invalid_predictions
+llm-validation-id,2000,0.131,0.06708216130545272,3
+llm-validation-name-shared-parser,2000,0.154,0.09248616458386852,24

@@ -1,0 +1,77 @@
+{
+  "method": "llm-zero-shot",
+  "model": "models/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "answer_format": "name",
+  "accept_either_format": true,
+  "prompt": {
+    "system": "你负责给中文新闻标题分类。请根据标题的主要主题，从下列 15 个类别中选择唯一一个最匹配的类别。只输出对应的中文类别名，不要输出数字编号、理由、标点或其他文字。\n100 故事\n101 文化\n102 娱乐\n103 体育\n104 财经\n106 房产\n107 汽车\n108 教育\n109 科技\n110 军事\n112 旅游\n113 国际\n114 股票\n115 三农\n116 游戏",
+    "user_template": "新闻标题：{quoted_title}\n类别名称："
+  },
+  "split": "validation",
+  "sample_count": 2000,
+  "requested_limit": null,
+  "batch_size": 64,
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "dtype": "torch.bfloat16",
+  "attention_implementation": "sdpa",
+  "transformers_version": "5.3.0",
+  "torch_version": "2.12.1+cu130",
+  "generation": {
+    "enable_thinking": false,
+    "do_sample": false,
+    "max_new_tokens": 8
+  },
+  "output_parser": "exact class ID, exact class name, or matching ID-name pair, otherwise null",
+  "invalid_count": 24,
+  "invalid_examples": [
+    {
+      "id": "train:32390",
+      "response": "105"
+    },
+    {
+      "id": "train:18355",
+      "response": "105 三农"
+    },
+    {
+      "id": "train:43332",
+      "response": "105"
+    },
+    {
+      "id": "train:39332",
+      "response": "105"
+    },
+    {
+      "id": "train:6507",
+      "response": "105"
+    },
+    {
+      "id": "train:40473",
+      "response": "105 三农"
+    },
+    {
+      "id": "train:35968",
+      "response": "105"
+    },
+    {
+      "id": "train:39190",
+      "response": "105 三农"
+    },
+    {
+      "id": "train:40932",
+      "response": "105"
+    },
+    {
+      "id": "train:20904",
+      "response": "105"
+    }
+  ],
+  "model_load_seconds": 2.4808882999932393,
+  "inference_seconds": 59.6874286000384,
+  "mean_ms_per_title": 29.8437143000192,
+  "data_sha256": {
+    "validation.jsonl": "5039c1cb988516b5b463feca9b0613ea0cc3fc8fd635376b371b727cd1c1f48a",
+    "labels.json": "5191a7810cafe9be243622d6f40f413def2d662c83ecf8e0eb672566c71b43e6"
+  }
+}

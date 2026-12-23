@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="对中文新闻标题进行单条或批量主题分类，查看四种方法的测试指标、实验对比和典型案例。">
+  <title>中文新闻标题主题分类系统 · TNEWS</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead-top">
+        <p class="project-label"><strong>TNEWS</strong><span>自然语言理解课程设计</span></p>
+        <div class="service" id="service" data-state="loading" role="status">
+          <span class="service-dot" aria-hidden="true"></span>
+          <span id="service-label">加载本地模型</span>
+        </div>
+      </div>
+      <div class="masthead-main">
+        <h1>中文新闻标题主题分类系统</h1>
+        <nav class="section-nav" aria-label="页面导航">
+          <a href="#classification">分类</a>
+          <a href="#benchmark">评测</a>
+          <a href="#experiment-comparison">实验</a>
+          <a href="#case-analysis">案例</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap site-main">
+    <section class="panel composer" id="classification" aria-labelledby="classification-heading">
+      <div class="panel-heading composer-heading">
+        <h2 id="classification-heading" class="section-title">分类工作台</h2>
+        <div class="input-modes" role="group" aria-label="输入方式">
+          <button type="button" data-input-mode="single" aria-pressed="true">单条分类</button>
+          <button type="button" data-input-mode="batch" aria-pressed="false">批量分类</button>
+        </div>
+      </div>
+      <div class="composer-grid">
+        <form id="predict-form">
+          <fieldset class="model-choice">
+            <legend>模型算法</legend>
+            <div class="model-options" id="model-options">
+              <label class="model-option"><input type="radio" name="model" value="svm"><span>TF-IDF + SVM</span></label>
+              <label class="model-option"><input type="radio" name="model" value="textcnn"><span>TextCNN</span></label>
+              <label class="model-option"><input type="radio" name="model" value="bert" checked><span>BERT</span></label>
+              <label class="model-option"><input type="radio" name="model" value="llm"><span>Qwen3</span></label>
+              <label class="model-option"><input type="radio" name="model" value="all"><span>四模型对比</span></label>
+            </div>
+          </fieldset>
+          <div class="title-field">
+            <label id="title-label" class="field-label" for="title">新闻标题</label>
+            <textarea id="title" name="title" rows="2" placeholder="输入一条新闻标题，或选择演示案例" aria-describedby="input-note" required></textarea>
+          </div>
+          <div class="submit-row">
+            <p class="muted input-note" id="input-note">选择算法和标题后，手动开始预测。</p>
+            <button class="predict-button" id="predict" type="submit" disabled>开始预测</button>
+          </div>
+          <div class="notice" id="service-error" hidden>
+            <span id="service-error-text" role="alert"></span>
+            <button id="reconnect" type="button" class="secondary-button">重新连接</button>
+          </div>
+        </form>
+
+        <section class="example-section" aria-labelledby="example-heading">
+          <div class="panel-heading example-heading">
+            <h3 id="example-heading">演示案例</h3>
+            <button type="button" id="fill-batch" class="text-button" hidden>填入全部</button>
+          </div>
+          <div class="examples" id="examples">
+            <p class="muted">正在读取示例…</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel benchmark" id="benchmark" aria-labelledby="benchmark-heading">
+      <div class="panel-heading benchmark-heading">
+        <h2 id="benchmark-heading" class="section-title">测试集指标</h2>
+        <p class="muted" id="benchmark-size">正在读取测试指标…</p>
+      </div>
+      <div class="benchmark-grid">
+        <div>
+          <div class="metric-legend" aria-label="指标图例">
+            <span><i class="legend-key accuracy" aria-hidden="true"></i>Accuracy</span>
+            <span><i class="legend-key f1" aria-hidden="true"></i>Macro-F1</span>
+          </div>
+          <div id="benchmark-rows" class="benchmark-rows"></div>
+        </div>
+        <section class="class-benchmark" aria-labelledby="class-benchmark-heading">
+          <div class="panel-heading class-heading">
+            <h3 id="class-benchmark-heading">按类别查看</h3>
+            <label class="select-wrap"><span class="sr-only">测试类别</span><select id="benchmark-class" disabled></select></label>
+          </div>
+          <p id="class-support" class="muted"></p>
+          <table class="class-metrics">
+            <thead><tr><th scope="col">模型</th><th scope="col">精确率</th><th scope="col">召回率</th><th scope="col">F1</th></tr></thead>
+            <tbody id="class-metrics"></tbody>
+          </table>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel result-panel" id="model-results" aria-labelledby="result-heading" tabindex="-1">
+      <div class="panel-heading results-heading">
+        <div>
+          <h2 id="result-heading" class="section-title">模型预测</h2>
+          <p class="result-summary" id="result-summary" role="status">选择演示案例或输入标题，再点击「开始预测」。</p>
+          <p class="result-runtime" id="result-runtime" hidden></p>
+        </div>
+        <p class="gold" id="gold" hidden><span>真实标签</span><strong id="gold-label"></strong></p>
+      </div>
+      <div class="predictions" id="predictions" aria-label="各模型的预测结果"></div>
+      <div id="batch-results" hidden>
+        <div class="panel-heading batch-toolbar">
+          <p class="muted" id="batch-summary"></p>
+          <div class="batch-actions">
+            <label id="batch-filter" hidden><input type="checkbox" id="batch-disagreements"> 仅看预测分歧</label>
+            <button id="batch-export" type="button" class="secondary-button" disabled>导出 CSV</button>
+          </div>
+        </div>
+        <div class="table-scroll" id="batch-table"></div>
+      </div>
+      <p class="prediction-error" id="prediction-error" role="alert" hidden></p>
+    </section>
+
+    <section class="panel" id="confusion-analysis" aria-labelledby="confusion-heading">
+      <div class="panel-heading analysis-heading">
+        <h2 id="confusion-heading" class="section-title">混淆矩阵</h2>
+        <label class="select-wrap"><span class="sr-only">混淆矩阵模型</span><select id="confusion-model" disabled></select></label>
+      </div>
+      <p class="muted section-note">行是真实类别，列是预测类别。点击有数值的单元格查看对应测试标题。</p>
+      <div class="confusion-tools">
+        <div class="metric-legend" aria-label="矩阵颜色图例">
+          <span><i class="legend-key correct" aria-hidden="true"></i>分类正确</span>
+          <span><i class="legend-key error" aria-hidden="true"></i>分类错误</span>
+        </div>
+        <p class="muted" id="confusion-status" role="status">正在读取测试集混淆矩阵…</p>
+      </div>
+      <div class="table-scroll" id="confusion-matrix"></div>
+      <section id="confusion-cases" hidden></section>
+    </section>
+
+    <section class="panel" id="experiment-comparison" aria-labelledby="experiment-heading">
+      <div class="panel-heading analysis-heading">
+        <h2 id="experiment-heading" class="section-title">补充实验对比</h2>
+        <div class="metric-legend" aria-label="指标图例">
+          <span><i class="legend-key accuracy" aria-hidden="true"></i>Accuracy</span>
+          <span><i class="legend-key f1" aria-hidden="true"></i>Macro-F1</span>
+        </div>
+      </div>
+      <p class="muted section-note" id="experiment-status" role="status">正在读取实验数据…</p>
+      <div id="experiments" class="experiment-grid"></div>
+    </section>
+
+    <section class="panel case-browser" id="case-analysis" aria-labelledby="cases-heading">
+      <div class="panel-heading case-section-heading">
+        <h2 id="cases-heading" class="section-title">典型案例分析</h2>
+        <p class="muted" id="case-count">正在读取测试案例…</p>
+      </div>
+      <div class="case-layout">
+        <nav class="case-list" id="case-list" aria-label="典型案例列表"></nav>
+        <article id="case-detail" class="case-detail" aria-live="polite" hidden>
+          <p class="case-group" id="case-group"></p>
+          <h3 id="case-title"></h3>
+          <div class="case-tools">
+            <p class="gold"><span>真实标签</span><strong id="case-label"></strong></p>
+            <button class="secondary-button" id="try-case" type="button">在分类工作台试用</button>
+          </div>
+          <div id="case-predictions" class="predictions" aria-label="四个模型在测试集中的预测"></div>
+          <section class="case-interpretation" aria-labelledby="case-interpretation-heading">
+            <h4 id="case-interpretation-heading">人工分析</h4>
+            <p id="case-analysis-text"></p>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# For the CUDA 13.0 build, install torch from the index in README.md first.
+torch==2.12.1
+scikit-learn==1.6.1
+joblib==1.4.2
+transformers==5.3.0
+huggingface-hub==1.6.0
+safetensors==0.7.0
